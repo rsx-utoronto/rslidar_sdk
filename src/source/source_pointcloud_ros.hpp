@@ -472,8 +472,10 @@ inline void DestinationPointCloudRos::init(const YAML::Node& config)
   node_name << "rslidar_points_destination_" << node_index++;
 
   node_ptr_.reset(new rclcpp::Node(node_name.str()));
+  
+  pub_ = node_ptr_->create_publisher<sensor_msgs::msg::PointCloud2>(
+      ros_send_topic, rclcpp::QoS(rclcpp::KeepLast(ros_queue_length)).reliable());
 
-  pub_ = node_ptr_->create_publisher<sensor_msgs::msg::PointCloud2>(ros_send_topic, ros_queue_length);
 
 #ifdef ENABLE_IMU_DATA_PARSE
   std::string ros_send_imu_data_topic;
